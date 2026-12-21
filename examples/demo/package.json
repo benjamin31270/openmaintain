@@ -1,0 +1,9 @@
+{
+  "name": "openmaintain-demo",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Synthetic fixture to showcase maintenance findings",
+  "dependencies": {
+    "example-dependency": "*"
+  }
+}
