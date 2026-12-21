@@ -1,0 +1,47 @@
+{
+  "name": "openmaintain",
+  "version": "0.1.0",
+  "description": "A lightweight, privacy-first maintenance health scanner for npm projects.",
+  "type": "module",
+  "bin": {
+    "openmaintain": "./bin/openmaintain.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "ROADMAP.md",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node ./bin/openmaintain.js . --format markdown"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "keywords": [
+    "open-source",
+    "maintenance",
+    "dependencies",
+    "npm",
+    "ci",
+    "health-check",
+    "security"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/benjamin31270/openmaintain.git"
+  },
+  "bugs": {
+    "url": "https://github.com/benjamin31270/openmaintain/issues"
+  },
+  "homepage": "https://github.com/benjamin31270/openmaintain#readme"
+}
