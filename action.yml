@@ -1,0 +1,29 @@
+name: OpenMaintain
+description: Generate maintenance health findings for an npm project.
+inputs:
+  format:
+    description: markdown or json
+    default: markdown
+  fail-on:
+    description: none, info, low, medium or high
+    default: none
+  online:
+    description: Opt in to public npm registry lookups
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Scan npm project
+      shell: bash
+      env:
+        OM_FORMAT: ${{ inputs.format }}
+        OM_FAIL_ON: ${{ inputs.fail-on }}
+        OM_ONLINE: ${{ inputs.online }}
+      run: |
+        args=("$GITHUB_WORKSPACE" --format "$OM_FORMAT" --fail-on "$OM_FAIL_ON")
+        case "$OM_ONLINE" in
+          true) args+=(--online) ;;
+          false) ;;
+          *) echo "Invalid online setting" >&2; exit 2 ;;
+        esac
+        node "$GITHUB_ACTION_PATH/bin/openmaintain.js" "${args[@]}"
